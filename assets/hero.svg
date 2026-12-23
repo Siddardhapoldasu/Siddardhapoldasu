@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#030d0a"/><stop offset="1" stop-color="#071712"/></linearGradient><linearGradient id="line"><stop stop-color="#10b981"/><stop offset=".55" stop-color="#2dd4bf"/><stop offset="1" stop-color="#d97706"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="300" rx="18" fill="url(#bg)" stroke="#10b981" stroke-opacity=".65"/>
+<g stroke="#10b981" stroke-opacity=".14" fill="none"><path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M100 0V300M200 0V300M300 0V300M900 0V300M1000 0V300M1100 0V300"/></g>
+<g font-family="monospace" fill="#2dd4bf" font-size="15" letter-spacing="3"><text x="48" y="48">SP / ENGINEERING WORKSTATION</text><text x="48" y="260" font-size="12">RTL DESIGN • VERIFICATION • FPGA</text></g>
+<text x="48" y="135" fill="#f0f4ff" font-family="Arial,sans-serif" font-size="46" font-weight="700">SIDDARDHA POLDASU</text><text x="50" y="180" fill="#10b981" font-family="monospace" font-size="22" letter-spacing="4">VLSI / DIGITAL DESIGN</text>
+<g transform="translate(930 145)" fill="none" stroke="url(#line)" stroke-width="3" filter="url(#glow)"><rect x="-65" y="-65" width="130" height="130" rx="14"/><rect x="-42" y="-42" width="84" height="84" rx="8"/><path d="M-85 -45H-65M-85 -15H-65M-85 15H-65M-85 45H-65M65 -45H85M65 -15H85M65 15H85M65 45H85M-45 -85V-65M-15 -85V-65M15 -85V-65M45 -85V-65M-45 65V85M-15 65V85M15 65V85M45 65V85"/></g>
+<text x="930" y="154" text-anchor="middle" fill="#f0f4ff" font-family="monospace" font-size="32" font-weight="bold">SP</text>
+<path d="M48 215H1150" stroke="url(#line)" stroke-width="2" stroke-dasharray="12 9"><animate attributeName="stroke-dashoffset" from="0" to="-84" dur="3s" repeatCount="indefinite"/></path></svg>

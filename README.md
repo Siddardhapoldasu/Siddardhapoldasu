@@ -1,94 +1,38 @@
-<div align="center">
+# Siddardha’s VLSI Portfolio
 
-<img src="assets/hero.svg" width="100%" alt="Siddardha Poldasu — VLSI Design Workstation">
+An interactive, green VLSI-themed portfolio in a single HTML file.
 
-<br>
+## Features
+- FIFO demo (8 slots) with a live waveform of `clk`, `wr_en`, `rd_en`, `full` and `empty`
+- Illustrative GDSII-style chip layout with pads, power, cells and routing layers you can toggle
+- Hardware project tabs with implementation results
+- Training, tools and contact links
+- Light and dark modes
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-OPEN-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://siddardhapoldasu.github.io)
-[![GitHub](https://img.shields.io/badge/GITHUB-PROFILE-071712?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Siddardhapoldasu)
-[![GATE](https://img.shields.io/badge/GATE_2026-SCORE_422-D97706?style=for-the-badge)](#)
-
-</div>
-
----
-
-## `01 / SYSTEM OVERVIEW`
-
-```text
-USER       Siddardha Poldasu
-DOMAIN     Digital Design · RTL · FPGA · VLSI
-EDUCATION  B.Tech — Electronics & Communication Engineering
-GRADUATION 2027
-FOCUS      RTL Design | Functional Verification | FPGA | ASIC Flow
-```
-
-ECE undergraduate interested in designing, simulating and implementing digital hardware. I work with Verilog RTL, testbenches, FPGA prototyping and open-source ASIC design tools.
-
-## `02 / DIGITAL DESIGN FLOW`
-
-<img src="assets/design-flow.svg" width="100%" alt="RTL to GDSII design flow">
-
-## `03 / SIGNAL MONITOR`
-
-<img src="assets/waveform.svg" width="100%" alt="Digital timing waveform">
-
-## `04 / ENGINEERING TOOLCHAIN`
-
-| Stage | Tools / Concepts |
+## Projects shown
+| Project | Tools |
 |---|---|
-| RTL design | Verilog HDL, combinational and sequential logic |
-| Simulation | Icarus Verilog, testbenches, waveform debugging |
-| FPGA | Xilinx Vivado, Artix-7, XDC constraints |
-| Synthesis | Yosys, technology mapping, netlists |
-| Physical design | OpenROAD, floorplanning, placement, routing |
-| Platform | SKY130, Linux, Git, GitHub |
-| Programming | C, Python |
+| Synchronous FIFO | Verilog, Vivado 2026.2, Artix-7 |
+| Four-way traffic controller | Vivado 2026.2 |
+| 4-bit ALU with ripple carry adder | VHDL, Xilinx (simulation) |
+| Asynchronous counter | Tanner |
+| Object detection car | Arduino Uno, sensors |
 
-## `05 / SELECTED PROJECTS`
+## Built with
+HTML, CSS, JavaScript, Canvas and SVG. No build step. Fonts load from Google Fonts.
 
-### `P01` — Synchronous FIFO
-16×8 synchronous FIFO RTL design with simulation and FPGA implementation work.
+## Run locally
+Download `siddardha-vlsi-portfolio.html` and open it in a browser.
 
-[View repository](https://github.com/Siddardhapoldasu/Synchronous-FIFO-Design)
+## Deploy on GitHub Pages
+1. Rename the file to `index.html` and upload it with this README to a repository.
+2. Open **Settings → Pages**.
+3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
 
-### `P02` — Four-Way Traffic Controller
-FSM-based traffic controller with a self-checking testbench.
+## Note
+The FIFO demo and chip layout are browser illustrations, not outputs of the real designs.
 
-[View repository](https://github.com/Siddardhapoldasu/Four-Way-Traffic-Controller)
+## Author
+**Poldasu Govardhan Siddardha**, ECE undergraduate, Avanthi Institute of Engineering & Technology
+[GitHub](https://github.com/Siddardhapoldasu)
 
-### `P03` — Mini FPGA Logic System
-Verilog logic blocks developed and tested using Vivado and an Artix-7 FPGA platform.
-
-[View repository](https://github.com/Siddardhapoldasu/Mini-FPGA-Logic-System)
-
-### `P04` — SWYNEX Digital Controller
-RTL controller and verification tasks completed as part of VLSI internship work.
-
-[View repository](https://github.com/Siddardhapoldasu/SWYNEX-Digital-Controller)
-
-## `06 / EXPERIENCE`
-
-- **AICTE–EduSkills — VLSI Design & Semiconductor Engineering Virtual Internship**  
-  8-week virtual internship, April–June 2026 · Outstanding (O) grade.
-- **SWYNEX — VLSI Design Internship**  
-  RTL design, testbench development and timing-analysis tasks.
-
-## `07 / CURRENT EXPLORATION`
-
-```text
-RTL → SYNTHESIS → FLOORPLAN → PLACE & ROUTE → GDSII
-             Yosys · OpenROAD · SKY130 · Linux
-
-Status: Learning and exploring the open-source RTL-to-GDSII flow.
-```
-
-## `08 / CONNECT`
-
-<div align="center">
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-siddardhapoldasu.github.io-10B981?style=for-the-badge)](https://siddardhapoldasu.github.io)
-[![GitHub](https://img.shields.io/badge/GITHUB-Siddardhapoldasu-2DD4BF?style=for-the-badge&logo=github&logoColor=071712)](https://github.com/Siddardhapoldasu)
-
-<sub>DESIGN · VERIFY · IMPLEMENT</sub>
-
-</div>

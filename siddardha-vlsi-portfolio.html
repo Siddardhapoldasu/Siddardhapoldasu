@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siddardha, VLSI portfolio</title>
+<meta name="claude:search" content="An interactive VLSI engineering portfolio dashboard. Visitors push and pop a FIFO while a live waveform scrolls, and switch between hardware projects to see results. Also lists training and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf6ef;--panel:#fff;--ink:#0c2416;--mute:#46624f;--line:#b5d5be;--cu:#80600a;--sig:#08763a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#06170e;--panel:#0c2618;--ink:#e3f7e8;--mute:#93b9a0;--line:#1f5236;--cu:#e0bc52;--sig:#3df58a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#06170e;--panel:#0c2618;--ink:#e3f7e8;--mute:#93b9a0;--line:#1f5236;--cu:#e0bc52;--sig:#3df58a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 16px;background:var(--bg)}h2::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:var(--sig);border:3px solid var(--cu)}
+h1,h2,h3,button,b{font-family:"Chakra Petch",system-ui,sans-serif}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:0 0 8px}h2{margin:40px 0 12px}p{margin:0 0 10px}
+.m{color:var(--mute)}a{color:var(--sig)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+canvas{width:100%;height:220px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font-size:1rem;padding:8px 14px;background:none;color:var(--ink);border:1px solid var(--cu);border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{background:var(--cu);color:var(--panel)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.cells i{height:28px;border:1px solid var(--line);transition:background .2s}.cells i.on{background:var(--sig)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}
+.stats b{display:block;font-size:1.6rem;color:var(--cu)}
+li{margin-bottom:6px}
+</style></head><body><main>
+<h1>Poldasu Govardhan Siddardha</h1>
+<p class="m">ECE undergraduate, Avanthi Institute, Visakhapatnam. GATE 2026 qualified, B.Tech class of 2027.</p>
+<section class="box" aria-label="Interactive FIFO demo">
+<p>Try a FIFO: write and read to watch the signals move. This is an 8-slot browser demo.</p>
+<canvas id="c" role="img" aria-label="Scrolling waveform of clk, wr_en, rd_en, full and empty"></canvas>
+<div class="row"><button id="w">Write</button><button id="r">Read</button><button id="a" aria-pressed="false">Auto run</button><span id="s" class="m" aria-live="polite">Empty</span></div>
+<div class="cells" id="cells"></div></section>
+<h2>Chip layout (GDSII style)</h2>
+<div class="box"><svg id="die" viewBox="0 0 320 320" style="width:100%;max-width:440px;display:block;margin:auto" role="img" aria-label="Illustrative chip layout"></svg><div class="row" id="layers"></div><p class="m">Illustrative layout, not exported from a real design. Tap a layer to hide or show it.</p></div>
+<h2>Hardware projects</h2>
+<div class="row" id="tabs"></div><div class="box" id="proj" aria-live="polite"></div>
+<h2>Training</h2>
+<div class="box"><ul>
+<li>VLSI Design &amp; Semiconductor Engineering Virtual Internship, AICTE / EduSkills, April–June 2026</li>
+<li>Cybersecurity Virtual Internship, AICTE-EduSkills with Palo Alto Networks, July–September 2025, grade O</li>
+<li>VLSI for Beginners, NIELIT Calicut, July 2025</li></ul></div>
+<h2>Tools and contact</h2>
+<p>Verilog, VHDL, C, Python, Tcl, Vivado, Tanner EDA, Git</p>
+<p><a href="https://github.com/Siddardhapoldasu" target="_blank" rel="noopener">GitHub</a> and <a href="mailto:siddardhapoldasu@gmail.com">siddardhapoldasu@gmail.com</a></p>
+</main><script>
+const $=i=>document.getElementById(i);
+const R=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" fill-opacity="${o}"/>`;
+let pads="",cells="",power="",route="";
+for(let i=0;i<10;i++){const p=38+i*25;pads+=R(p,4,18,18,"var(--cu)")+R(p,298,18,18,"var(--cu)")+R(4,p,18,18,"var(--cu)")+R(298,p,18,18,"var(--cu)")}
+for(let y=48;y<268;y+=14)for(let x=48,i=0;x<268;i++){const w=8+(x*7+y*3+i)%17;if(x+w>272)break;if(!(x<160&&y<140))cells+=R(x,y,w,10,"var(--sig)",.35);x+=w+2}
+cells+=R(48,48,108,88,"var(--cu)",.25)+'<text x="102" y="96" text-anchor="middle" font-size="12" fill="var(--ink)">SRAM macro</text>';
+power='<path d="M34 34H286V286H34ZM40 40H280V280H40Z" fill="none" stroke="var(--cu)" stroke-width="3"/>'+[100,180,240].map(x=>R(x,40,3,240,"var(--cu)",.7)).join("");
+route='<path d="M47 22V60H70M156 90H200V160H262V230M102 136V190H60V298M180 190H298M130 250H222V298M22 222H80V262H150" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+$("die").innerHTML=R(28,28,264,264,"none")+Object.entries({Pads:pads,Power:power,Cells:cells,Routing:route}).map(([n,s])=>`<g id="L${n}">${s}</g>`).join("");
+["Pads","Power","Cells","Routing"].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",true);b.onclick=()=>{const g=$("L"+n),on=g.style.display=="none";g.style.display=on?"":"none";b.setAttribute("aria-pressed",on)};$("layers").append(b)});
+const P=[["Synchronous FIFO","Designed and verified in Verilog, simulated and implemented for Artix-7 (xc7a12ticsg325-1L) in Vivado 2026.2.",[["100 MHz","clock"],["+7.003 ns","worst setup slack"],["+0.095 ns","worst hold slack"],["23 / 21","LUTs / registers"],["0.061 W","on-chip power"]]],
+["Traffic controller","Four-way traffic controller, simulated and implemented in Vivado 2026.2 with timing met.",[["5.654 ns","worst setup slack"],["15 / 36","LUTs / flip-flops"],["0.061 W","on-chip power"]]],
+["4-bit ALU","ALU with a ripple carry adder, written in VHDL with Xilinx tools. Verified in simulation.",[]],
+["Async counter","Asynchronous counter built in the VLSI Design Lab using Tanner tools.",[]],
+["Object detection car","Embedded car using an Arduino Uno and sensors to detect objects.",[]]];
+function show(n){const [t,d,m]=P[n];$("proj").innerHTML=`<h3>${t}</h3><p>${d}</p><div class="stats">${m.map(x=>`<div><b>${x[0]}</b><span class="m">${x[1]}</span></div>`).join("")}</div>`;[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i==n))}
+P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>show(i);$("tabs").append(b)});show(0);
+let count=0,wr=0,rd=0,auto=false,tick=0;const H=Array(48).fill([0,0,0,0,1]);
+$("cells").innerHTML="<i></i>".repeat(8);
+$("w").onclick=()=>wr=2;$("r").onclick=()=>rd=2;
+$("a").onclick=e=>{auto=!auto;e.target.setAttribute("aria-pressed",auto)};
+const c=$("c"),g=c.getContext("2d");
+function draw(){const k=devicePixelRatio||1,W=c.clientWidth,h=220;c.width=W*k;c.height=h*k;g.scale(k,k);
+const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n);g.font="12px sans-serif";
+["clk","wr_en","rd_en","full","empty"].forEach((n,j)=>{const y=j*44+34,x0=48,dx=(W-x0)/H.length;g.fillStyle=v("--mute");g.fillText(n,0,y-7);g.strokeStyle=v(j?"--sig":"--cu");g.lineWidth=2;g.beginPath();let py=y-H[0][j]*24;g.moveTo(x0,py);H.forEach((s,i)=>{const ny=y-s[j]*24;g.lineTo(x0+i*dx,ny);g.lineTo(x0+(i+1)*dx,ny)});g.stroke()})}
+function step(){tick++;const clk=tick%2;
+if(clk){if(auto&&Math.random()<.5)Math.random()<.6?wr=1:rd=1}
+let w=wr>0,r=rd>0;
+if(clk){const doW=w&&count<8,doR=r&&count>0;count+=doW-doR;if(w)$("s").textContent=doW?`Wrote, ${count} of 8 used`:"Full, write ignored";if(r)$("s").textContent=doR?`Read, ${count} of 8 used`:"Empty, read ignored"}
+H.shift();H.push([clk,+w,+r,+(count==8),+(count==0)]);if(wr)wr--;if(rd)rd--;
+[...$("cells").children].forEach((e,i)=>e.className=i<count?"on":"");draw()}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("w").addEventListener("click",()=>still&&(tick=0,step(),step()));$("r").addEventListener("click",()=>still&&(tick=0,step(),step()));
+if(!still)setInterval(step,300);else $("a").hidden=true;
+addEventListener("resize",draw);draw();
+</script></body></html>
